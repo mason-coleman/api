@@ -1,0 +1,96 @@
+<html>
+<head>
+    <title>Harry Potter Books</title>
+
+    <style>
+        /*page styling*/
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        /*space about list*/
+        ul {
+            margin-top: 20px;
+        }
+
+        /*space between items*/
+        li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Harry Potter Books</h1>
+
+<!--list where results are-->
+<ul id="results"></ul>
+
+<script>
+
+    //when page opens
+    window.onload = function() {
+
+        //send request
+        fetch("https://openlibrary.org/search.json?q=harry+potter")
+
+            //turn response to JSON
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                
+                //get the display
+                let resultsList = document.getElementById("results");
+
+                // Display first 10 results (so not all are displayed)
+                for (let i = 0; i < 10; i++) {
+
+                    //store book
+                    let book = data.docs[i];
+
+                    let li = document.createElement("li");
+
+                    //display important parts
+                    li.innerHTML =
+                        "<strong>" + book.title + "</strong>" + " — " + book.author_name +
+                        " (" + book.first_publish_year + ")";
+                    
+                    //add to list
+                    resultsList.appendChild(li);
+                }
+            })
+    };
+</script>
+
+<br>
+
+<h2>Question Answers</h2>
+
+<p>
+I selected the Open Library Search API because it is free,
+does not require an API key, and returns data in JSON format. I also found it
+with an easy search.
+</p>
+
+<p>
+I found it on the website: https://openlibrary.org/dev/docs/api/search with a
+search.
+</p>
+
+<p>
+The API requires a parameter called "q", which
+represents the search query. For this request I used: "q=harry+potter"
+</p>
+
+<p>
+This API would be helpful for building a library search system or a bookstore website.
+</p>
+
+</body>
+</html>
